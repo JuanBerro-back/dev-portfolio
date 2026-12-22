@@ -4,20 +4,32 @@ import { profileData } from '../data/portfolioData';
 
 export const Hero: React.FC = () => {
   const roles = [
-    "Ingeniero de Software Full-Stack",
+    "Desarrollador Tecnólogo Full-Stack",
     "Backend con Python, FastAPI y Node.js",
     "Frontend con TypeScript y React",
     "APIs, automatización y productos en la nube"
   ];
 
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+  const [displayedRole, setDisplayedRole] = useState('');
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
-    }, 3200);
-    return () => clearInterval(interval);
-  }, []);
+    const target = roles[currentRoleIndex];
+    let timeout: ReturnType<typeof setTimeout>;
+
+    if (displayedRole.length < target.length) {
+      timeout = setTimeout(() => {
+        setDisplayedRole(target.slice(0, displayedRole.length + 1));
+      }, 48);
+    } else {
+      timeout = setTimeout(() => {
+        setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
+        setDisplayedRole('');
+      }, 2600);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [currentRoleIndex, displayedRole]);
 
   const skills = ['TypeScript', 'Python', 'React', 'Node.js', 'FastAPI', 'Tailwind CSS', 'Git'];
 
@@ -43,11 +55,17 @@ export const Hero: React.FC = () => {
 
           {/* Titular */}
           <h1 style={{ fontSize: 'clamp(2.4rem, 6vw, 4rem)', marginBottom: '1rem', letterSpacing: '-0.025em' }}>
-            Hola, soy <span className="gradient-text">{profileData.name}</span>
+            Hola, soy{' '}
+            <span
+              className="glitch-name"
+              aria-label={profileData.name}
+            >
+              {profileData.name}
+            </span>
           </h1>
 
           {/* Rol rotativo */}
-          <div style={{
+          <div className="terminal-role" style={{
             fontSize: 'clamp(1.15rem, 3vw, 1.55rem)',
             color: 'var(--text-secondary)',
             fontWeight: 600,
@@ -59,7 +77,7 @@ export const Hero: React.FC = () => {
             fontFamily: 'var(--font-mono)',
             letterSpacing: '-0.01em'
           }}>
-            <span style={{ color: 'var(--accent)' }}>{roles[currentRoleIndex]}</span>
+            <span style={{ color: 'var(--accent)' }}>{displayedRole}</span>
           </div>
 
           {/* Bio */}

@@ -2,7 +2,7 @@ import { ProfileInfo, Project, Skill, ExperienceItem } from '../types';
 
 export const profileData: ProfileInfo = {
   name: "Juan Berro",
-  title: "Ingeniero de Software Full-Stack",
+  title: "Desarrollador Tecnólogo Full-Stack",
   location: "América Latina · Trabajo remoto",
   email: "jdbpberroteran@gmail.com",
   github: "https://github.com/JuanBerro-back",

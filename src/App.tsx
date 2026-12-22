@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -8,8 +8,15 @@ import { InteractiveTerminal } from './components/InteractiveTerminal';
 import { Experience } from './components/Experience';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { WelcomeScreen } from './components/WelcomeScreen';
 
 export const App: React.FC = () => {
+  const [entered, setEntered] = useState(false);
+
+  if (!entered) {
+    return <WelcomeScreen onEnter={() => setEntered(true)} />;
+  }
+
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Navbar />

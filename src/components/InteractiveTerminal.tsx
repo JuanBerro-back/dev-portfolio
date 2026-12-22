@@ -57,7 +57,7 @@ export const InteractiveTerminal: React.FC = () => {
         output = (
           <div style={{ color: 'var(--code-text)', lineHeight: 1.7 }}>
             <p style={{ color: 'var(--code-accent)', fontWeight: 700 }}>
-              Juan Berro · Ingeniero de Software Full-Stack
+              Juan Berro · Desarrollador Tecnólogo Full-Stack
             </p>
             <p style={{ margin: 0 }}>
               Construyo APIs, interfaces y productos confiables con Python, TypeScript,
@@ -92,7 +92,7 @@ export const InteractiveTerminal: React.FC = () => {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: '0.55rem' }}>
             {skillsData.map((s, idx) => (
               <div key={idx} style={{ background: 'rgba(255,255,255,0.05)', padding: '0.5rem 0.7rem', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
-                <span style={{ color: 'var(--code-accent)', fontWeight: 700 }}>{s.name}</span>: {s.level}%
+                <span style={{ color: 'var(--code-accent)', fontWeight: 700 }}>{s.name}</span>
               </div>
             ))}
           </div>
@@ -137,7 +137,7 @@ export const InteractiveTerminal: React.FC = () => {
 
       default:
         output = (
-          <p style={{ color: '#fca5a5' }}>
+          <p style={{ color: '#ff6b80' }}>
             Comando no reconocido: '{cmd}'. Escribe <span style={{ color: 'var(--code-accent)' }}>help</span> para ver la lista.
           </p>
         );
@@ -164,9 +164,9 @@ export const InteractiveTerminal: React.FC = () => {
           {/* Encabezado */}
           <div className="terminal-header">
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Circle size={12} fill="#f87171" stroke="none" />
-              <Circle size={12} fill="#fbbf24" stroke="none" />
-              <Circle size={12} fill="#34d399" stroke="none" />
+              <Circle size={12} fill="#f21d3b" stroke="none" />
+              <Circle size={12} fill="#1c78ff" stroke="none" />
+              <Circle size={12} fill="#f2f3f7" stroke="none" />
               <span className="terminal-title">
                 juanberro@portfolio:~/dev
               </span>
@@ -202,7 +202,7 @@ export const InteractiveTerminal: React.FC = () => {
               autoComplete="off"
               spellCheck={false}
             />
-            <button type="submit" style={{ background: 'transparent', border: 'none', color: 'var(--code-muted)', cursor: 'pointer' }}>
+            <button type="submit" className="cybr-icon-btn" style={{ background: 'transparent', border: 'none', color: 'var(--code-muted)', cursor: 'pointer' }}>
               <CornerDownLeft size={17} />
             </button>
           </form>

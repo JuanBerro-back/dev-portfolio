@@ -50,7 +50,7 @@ export const Navbar: React.FC = () => {
         right: 0,
         zIndex: 100,
         transition: 'all 0.3s ease',
-        background: isScrolled ? 'rgba(246, 247, 245, 0.92)' : 'transparent',
+        background: isScrolled ? 'rgba(13, 14, 18, 0.92)' : 'rgba(13, 14, 18, 0.72)',
         backdropFilter: isScrolled ? 'blur(14px)' : 'none',
         WebkitBackdropFilter: isScrolled ? 'blur(14px)' : 'none',
         borderBottom: isScrolled ? '1px solid var(--border)' : '1px solid transparent',
@@ -60,23 +60,10 @@ export const Navbar: React.FC = () => {
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {/* Marca */}
         <a href="#hero" style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', fontWeight: 700, fontSize: '1.15rem', color: 'var(--text)' }}>
-          <div style={{
-            width: '40px',
-            height: '40px',
-            borderRadius: '11px',
-            background: 'var(--grad-accent)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#ffffff',
-            fontFamily: 'var(--font-heading)',
-            fontStyle: 'italic',
-            fontSize: '1.15rem',
-            boxShadow: '0 4px 12px rgba(15, 118, 110, 0.3)'
-          }}>
-            jb
+          <div className="future-mark" aria-hidden="true">
+            <span className="future-mark-core" />
           </div>
-          <span>Juan Berro</span>
+          <span className="nav-name" aria-label="Juan Berro">Juan Berro</span>
         </a>
 
         {/* Navegación desktop */}
@@ -119,6 +106,7 @@ export const Navbar: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             title="Perfil de GitHub @JuanBerro-back"
+            className="navbar-cyber"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -151,7 +139,7 @@ export const Navbar: React.FC = () => {
             color: 'var(--text)',
             cursor: 'pointer'
           }}
-          className="mobile-toggle"
+          className="mobile-toggle cybr-icon-btn"
           aria-label="Abrir menú"
         >
           {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
@@ -166,7 +154,7 @@ export const Navbar: React.FC = () => {
             top: '100%',
             left: 0,
             right: 0,
-            background: 'rgba(246, 247, 245, 0.98)',
+            background: 'rgba(13, 14, 18, 0.98)',
             backdropFilter: 'blur(18px)',
             borderBottom: '1px solid var(--border)',
             padding: '1.5rem',

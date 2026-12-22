@@ -151,9 +151,6 @@ export const About: React.FC = () => {
                   </span>
                   <h4 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 600 }}>{skill.name}</h4>
                 </div>
-                <span style={{ fontSize: '0.85rem', color: 'var(--accent-strong)', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>
-                  {skill.level}%
-                </span>
               </div>
 
               <div className="progress-track" style={{ marginBottom: '0.8rem' }}>

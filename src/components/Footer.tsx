@@ -62,6 +62,7 @@ export const Footer: React.FC = () => {
           <button
             onClick={scrollToTop}
             title="Volver arriba"
+            className="cybr-icon-btn"
             style={{
               background: 'var(--surface)',
               border: '1px solid var(--border-strong)',

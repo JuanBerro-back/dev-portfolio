@@ -357,7 +357,7 @@ export const GithubStats: React.FC = () => {
           {/* Lenguajes */}
           <div className="glass-card" style={{ padding: '1.7rem' }}>
             <h3 style={{ fontSize: '1.2rem', marginBottom: '1.3rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-              <Star size={18} color="var(--amber)" /> Stack más usado
+              <Star size={18} color="var(--accent-strong)" /> Stack más usado
             </h3>
 
             {isLoading
@@ -452,7 +452,7 @@ export const GithubStats: React.FC = () => {
                         </p>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: '0.35rem', fontSize: '0.78rem', color: 'var(--text-dim)' }}>
                           <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
-                            <Star size={13} color="var(--amber)" /> {repo.stargazers_count}
+                            <Star size={13} color="var(--accent-strong)" /> {repo.stargazers_count}
                           </span>
                           <span style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
                             <GitFork size={13} /> {repo.forks_count}

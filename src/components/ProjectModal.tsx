@@ -28,7 +28,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         alignItems: 'center',
         justifyContent: 'center',
         padding: '1.5rem',
-        background: 'rgba(23, 34, 27, 0.55)',
+        background: 'rgba(7, 8, 10, 0.72)',
         backdropFilter: 'blur(8px)',
         animation: 'fadeIn 0.25s ease'
       }}
@@ -56,6 +56,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           <button
             onClick={onClose}
             aria-label="Cerrar"
+            className="cybr-icon-btn"
             style={{
               background: 'var(--bg-alt)',
               border: '1px solid var(--border)',
